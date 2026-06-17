@@ -102,13 +102,12 @@ window.addEventListener('load', function() {
     updateJyutpingPosition(); // Apply jyutping position
 
     function generateAllOutput() {
+      const topFirst = document.getElementById('jyutpingPosition').value === 'over'
+      const firstLines = (topFirst ? jyutpingwTDCOutput : chineseInput).split('\n')
+      const secondLines = (topFirst ? chineseInput : jyutpingwTDCOutput).split('\n')
       let result = ''
-      const oddLines = jyutpingwTDCOutput.split('\n')
-      const evenLines = chineseInput.split('\n')
-      for (let i = 0; i < oddLines.length; i++) {
-        const oddLine = oddLines[i]
-        const evenLine = evenLines[i]
-        result += oddLine + '\n' + evenLine + '\n'
+      for (let i = 0; i < firstLines.length; i++) {
+        result += firstLines[i] + '\n' + secondLines[i] + '\n'
       }
       return result
     }
