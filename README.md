@@ -23,7 +23,13 @@ Jyutping (粵拼) is the Cantonese pinyin.  The project is inspired by [Visual C
     <input type="range" id="rtFontSize" min="8" max="32" value="20" oninput="updateStyles()"><br>
 
     <label for="rubyMargin">Ruby Margin:</label>
-    <input type="range" id="rubyMargin" min="0" max="20" value="8" oninput="updateStyles()">
+    <input type="range" id="rubyMargin" min="0" max="20" value="8" oninput="updateStyles()"><br>
+
+    <label for="jyutpingPosition">Jyutping Position:</label>
+    <select id="jyutpingPosition" onchange="updateJyutpingPosition()">
+      <option value="over">Top</option>
+      <option value="under">Bottom</option>
+    </select>
   </div>
   <div class="column">
     <label for="bgColor">Background color:</label>

@@ -99,6 +99,7 @@ window.addEventListener('load', function() {
     
     updateStyles(); // Apply any existing styles
     updateColors(); // Apply existing color settings
+    updateJyutpingPosition(); // Apply jyutping position
 
     function generateAllOutput() {
       let result = ''
@@ -149,6 +150,14 @@ window.addEventListener('load', function() {
 
     rts.forEach(rt => {
       rt.style.color = rtColor
+    })
+  }
+
+  function updateJyutpingPosition() {
+    const position = document.getElementById('jyutpingPosition').value
+    const rubies = document.querySelectorAll('#output ruby')
+    rubies.forEach(ruby => {
+      ruby.style.rubyPosition = position
     })
   }
 
